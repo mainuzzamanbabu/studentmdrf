@@ -1,0 +1,74 @@
+{% extends "school/base.html" %}
+
+{% block title %}Dashboard - School Management{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold">📊 Dashboard</h2>
+        <p class="text-muted">Overview of your school management system</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card stat-card text-center p-4">
+            <div class="fs-1">👨‍🎓</div>
+            <h3 class="fw-bold text-primary">{{ student_count }}</h3>
+            <p class="text-muted mb-2">Students</p>
+            <a href="{% url 'student_list' %}" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center p-4">
+            <div class="fs-1">👨‍🏫</div>
+            <h3 class="fw-bold text-success">{{ teacher_count }}</h3>
+            <p class="text-muted mb-2">Teachers</p>
+            <a href="{% url 'teacher_list' %}" class="btn btn-sm btn-outline-success">View All</a>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center p-4">
+            <div class="fs-1">📚</div>
+            <h3 class="fw-bold text-warning">{{ subject_count }}</h3>
+            <p class="text-muted mb-2">Subjects</p>
+            <a href="{% url 'subject_list' %}" class="btn btn-sm btn-outline-warning">View All</a>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center p-4">
+            <div class="fs-1">🏠</div>
+            <h3 class="fw-bold text-info">{{ classroom_count }}</h3>
+            <p class="text-muted mb-2">Classrooms</p>
+            <a href="{% url 'classroom_list' %}" class="btn btn-sm btn-outline-info">View All</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">🚀 Quick Actions</h5>
+            <div class="d-grid gap-2">
+                <a href="{% url 'student_create' %}" class="btn btn-primary">➕ Add Student</a>
+                <a href="{% url 'teacher_create' %}" class="btn btn-success">➕ Add Teacher</a>
+                <a href="{% url 'subject_create' %}" class="btn btn-warning text-white">➕ Add Subject</a>
+                <a href="{% url 'classroom_create' %}" class="btn btn-info text-white">➕ Add Classroom</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-3">🔌 API Endpoints</h5>
+            <p class="text-muted">This project also has a REST API built with Django REST Framework:</p>
+            <ul class="list-unstyled">
+                <li class="mb-2"><code>GET /api/students/</code> — List all students</li>
+                <li class="mb-2"><code>GET /api/teachers/</code> — List all teachers</li>
+                <li class="mb-2"><code>GET /api/subjects/</code> — List all subjects</li>
+                <li class="mb-2"><code>GET /api/classrooms/</code> — List all classrooms</li>
+            </ul>
+            <a href="/api/" class="btn btn-outline-dark">Open Browsable API →</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

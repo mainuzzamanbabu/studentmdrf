@@ -1,0 +1,25 @@
+{% extends "school/base.html" %}
+{% block title %}{{ subject.name }} - School Management{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'subject_list' %}">Subjects</a></li>
+        <li class="breadcrumb-item active">{{ subject.name }}</li>
+    </ol>
+</nav>
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <h2 class="fw-bold">📚 {{ subject.name }}</h2>
+        <div>
+            <a href="{% url 'subject_update' subject.pk %}" class="btn btn-warning text-white">✏️ Edit</a>
+            <a href="{% url 'subject_delete' subject.pk %}" class="btn btn-outline-danger">🗑️ Delete</a>
+        </div>
+    </div>
+    <table class="table">
+        <tr><th style="width:200px">Code</th><td>{{ subject.code }}</td></tr>
+        <tr><th>Teacher</th><td>{% if subject.teacher %}<a href="{% url 'teacher_detail' subject.teacher.pk %}">{{ subject.teacher.name }}</a>{% else %}-{% endif %}</td></tr>
+        <tr><th>Description</th><td>{{ subject.description|default:"-" }}</td></tr>
+        <tr><th>Students Enrolled</th><td>{% for s in subject.students.all %}<span class="badge bg-primary me-1">{{ s.name }}</span>{% empty %}-{% endfor %}</td></tr>
+    </table>
+</div>
+{% endblock %}
